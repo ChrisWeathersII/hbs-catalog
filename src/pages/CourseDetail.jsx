@@ -266,7 +266,7 @@ function StatTile({ label, value, suffix, sub, meter }) {
 }
 
 function EvalsBlock({ course }) {
-  const ev = getCourseEval(course.number)
+  const ev = getCourseEval(course.number, course.term)
   if (!ev) return null
 
   const box = { background: '#fff', border: '1px solid #e5e7eb', borderRadius: '0.75rem', padding: '1rem 1.25rem', marginBottom: '1.25rem' }
@@ -341,6 +341,11 @@ function EvalsBlock({ course }) {
       ) : (
         <p style={{ margin: '0.625rem 0 0', fontSize: '0.75rem', color: '#9ca3af' }}>
           {one.term} · §{one.section} · {one.faculty} · quality ±{one.qualitySD?.toFixed(1)}, instructor ±{one.instrSD?.toFixed(1)}, prep ±{one.prepSD?.toFixed(1)}
+        </p>
+      )}
+      {ev.note && (
+        <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: '#92400e', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '0.375rem', padding: '0.375rem 0.625rem' }}>
+          {ev.note}
         </p>
       )}
     </div>

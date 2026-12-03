@@ -4,6 +4,8 @@
 // quality / instr / prepHrs on the course object are response-weighted averages.
 // Scale: quality + instr are 1-7. prepHrs = avg prep hours per class session.
 
+import { SPRING_2027_EVALS } from './courseEvalsSpring2027.js'
+
 export const COURSE_EVALS = {
   '1120': { code: "CATS 1120", quality: 7.0, instr: 6.9, prepHrs: 2.4, responses: 36, evals: [
     { term: "Fall '25", section: "1120-00", faculty: "Spar, Debora", prepHrs: 2.4, prepSD: 1.1, quality: 7.0, qualitySD: 0.2, instr: 6.9, instrSD: 0.3, responses: 36 },
@@ -236,8 +238,12 @@ export const COURSE_EVALS = {
   '8031': { code: "IP: STRAT 8031", newCourse: true, evals: [] },
 }
 
-// Eval record for a course, by its 4-digit catalog number. Null when the
-// spreadsheet has no row for it (mostly Spring 2027 courses).
-export function getCourseEval(number) {
-  return COURSE_EVALS[number] ?? null
+const EVALS_BY_TERM = { 'Spring 2027': SPRING_2027_EVALS }
+
+// Eval record for a course, by its 4-digit catalog number. Pass the course's
+// term so a number offered in both terms (e.g. STR TECH 1286: Yoffie in Fall,
+// Wu in Spring) gets that term's eval history. Falls back to the Fall sheet;
+// null when neither sheet has a row for it.
+export function getCourseEval(number, term) {
+  return EVALS_BY_TERM[term]?.[number] ?? COURSE_EVALS[number] ?? null
 }

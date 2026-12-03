@@ -4,17 +4,19 @@ import { Search, X, ChevronDown, ChevronRight, ArrowUp, ArrowDown, SearchX } fro
 import { COURSES, UNITS, getCourseSections } from '../data/hbsCourses'
 import { getCourseEval } from '../data/courseEvals'
 
-// Rated courses, deduped by catalog number — dual-term listings (a Fall and a
-// Spring entry sharing one number) collapse to the Fall listing.
+// Rated courses, one row per catalog number per eval record. A dual-term listing
+// (Fall and Spring sharing one number) collapses to the Fall row when both terms
+// read the same evals; when Spring has its own eval history (often a different
+// professor), both rows stay so each term ranks on its own numbers.
 const RANKED = (() => {
-  const byNum = new Map()
+  const byKey = new Map()
   for (const c of COURSES) {
-    const ev = getCourseEval(c.number)
+    const ev = getCourseEval(c.number, c.term)
     if (!ev || ev.newCourse) continue
-    const cur = byNum.get(c.number)
-    if (!cur || (cur.course.term !== 'Fall 2026' && c.term === 'Fall 2026')) byNum.set(c.number, { course: c, ev })
+    const cur = byKey.get(ev)
+    if (!cur || (cur.course.term !== 'Fall 2026' && c.term === 'Fall 2026')) byKey.set(ev, { course: c, ev })
   }
-  return [...byNum.values()]
+  return [...byKey.values()]
 })()
 
 // Per-professor rollup of a course's eval sections, response-weighted,

@@ -108,7 +108,7 @@ function ResultCard({ idx, result, term, mustIds, onKeep, onExclude, onSave, sav
 
       <ul className="sg-list">
         {picks.map(({ course, option }) => {
-          const ev = getCourseEval(course.number)
+          const ev = getCourseEval(course.number, course.term)
           const kept = mustIds.has(course.id)
           return (
             <li key={course.id} className="sg-row">

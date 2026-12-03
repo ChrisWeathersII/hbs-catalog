@@ -7,9 +7,19 @@
 // the Guide timeline.
 export const REGISTRATION_TERM = 'Spring 2027'
 
-// Spring 2027 registration dates — TODO: fill in from my.hbs.edu once posted.
-// Until then the Guide shows a "not posted yet" note and the nav pill hides.
-const SPRING_2027_DEADLINES = []
+// Spring 2027 registration dates (from the EC registration notice, retrieved 12/2/26)
+const SPRING_2027_DEADLINES = [
+  { date: '2026-11-18', d: 'Nov 18', t: null,       label: 'Ranking window opens: course selection opens in Schedule Scout', short: 'Ranking opens' },
+  { date: '2026-11-30', d: 'Nov 30', t: null,       label: 'Application-only course applications due', short: 'App-only courses due' },
+  { date: '2026-12-03', d: 'Dec 3',  t: '4:00 PM',  label: 'Ranking window closes: course selection closes in Schedule Scout', short: 'Ranking closes' },
+  { date: '2027-01-04', d: 'Jan 4',  t: null,       label: 'Initial schedules released · Add/Drop opens · Temporary Course Viewer in Canvas', short: 'Schedules released' },
+  { date: '2027-01-11', d: 'Jan 11', t: '4:00 PM',  label: 'Add/Drop batch processing', short: 'Add/Drop batch' },
+  { date: '2027-01-14', d: 'Jan 14', t: '4:00 PM',  label: 'Add/Drop batch processing', short: 'Add/Drop batch' },
+  { date: '2027-01-18', d: 'Jan 18', t: '4:00 PM',  label: 'Add/Drop batch processing', short: 'Add/Drop batch' },
+  { date: '2027-01-21', d: 'Jan 21', t: '4:00 PM',  label: 'Last Add/Drop batch · automatic processing begins (confirm conditional drops and flagged requests by now)', short: 'Confirm Add/Drop requests' },
+  { date: '2027-01-28', d: 'Jan 28', t: '4:00 PM',  label: 'Cross-registration and Independent Project registration deadline', short: 'Cross-reg & IP due' },
+  { date: '2027-02-01', d: 'Feb 1',  t: '4:00 PM',  label: 'Add/Drop period ends', short: 'Add/Drop ends' },
+]
 
 // Fall 2026 (retrieved 7/1/26) — kept for reference; all past.
 const FALL_2026_DEADLINES = [

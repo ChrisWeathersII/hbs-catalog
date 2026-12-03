@@ -65,7 +65,7 @@ export function optionFits(opt, { freeDays, earliest, latest }) {
 const BUCKET_VALUE = { favorite: 10, great: 7, good: 4, acceptable: 2 }
 export function courseValue(course, { bucket, inBuild }) {
   let v = bucket ? BUCKET_VALUE[bucket] : inBuild ? 3 : 1
-  const ev = getCourseEval(course.number)
+  const ev = getCourseEval(course.number, course.term)
   if (ev?.quality) v += (ev.quality - 5) * 2
   if (course.popular) v += 0.5
   return Math.max(0.1, v) * (course.credits / 3)

@@ -55,7 +55,7 @@ function matchesDay(course, dayFilter) {
 
 // Eval record with actual scores (null for unrated and new courses).
 function ratedEval(course) {
-  const ev = getCourseEval(course.number)
+  const ev = getCourseEval(course.number, course.term)
   return ev && !ev.newCourse ? ev : null
 }
 // Rated courses first by the metric, unrated keep A–Z at the bottom.
@@ -144,7 +144,7 @@ function CourseCard({ course, builds, addToBuild, getBuildIdsForCourse, createBu
   const sections = getSections(course.id)
   const sched = sections[0] ?? null
   const isMulti = sections.length > 1
-  const evRecord = getCourseEval(course.number)
+  const evRecord = getCourseEval(course.number, course.term)
   const ev = evRecord && !evRecord.newCourse ? evRecord : null
   const evTerms = ev ? [...new Set(ev.evals.map(e => e.term))].join(' + ') : null
 
